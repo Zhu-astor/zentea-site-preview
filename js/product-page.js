@@ -69,7 +69,7 @@
       missing.hidden = false;
     };
     if (!slug) return showMissing();
-    document.body.dataset.tea = slug; // 依茶款套用各自的色系（css/product-detail.css）
+    document.body.dataset.tea = slug.replace(/-teabag$/, ""); // 依茶款套用各自的色系（css/product-detail.css）；茶包頁跟茶葉頁同色
 
     let product;
     try {
@@ -173,10 +173,11 @@
       else field("price").replaceChildren(v ? priceText(v.price) : "");
       addBtn.disabled = !v || !v.in_stock;
       $("[data-add-label]").textContent = ZT.t(v && v.pending ? "規格未確定" : v && !v.in_stock ? "已售完" : "加入購物車");
-      // 規格有自己的包裝尺寸就顯示在介紹下方
-      // 包裝尺寸顯示在介紹下方（商品資訊欄）：規格有自己的尺寸用規格的，否則用商品的包裝尺寸
+      // 包裝尺寸顯示在介紹下方（商品資訊欄）：規格各有尺寸時（12/02 起：茶包小盒／大盒、盒裝）只看選到的規格，
+      // 裸裝這類沒有盒子的規格就不顯示；規格都沒填尺寸才用商品的包裝尺寸
       const size = $("[data-variant-size]");
-      const sizeText = ((v && v.size) || product.package_size || "").replace(/\s*\n\s*/g, " ");
+      const perVariant = product.variants.some((x) => x.size);
+      const sizeText = ((perVariant ? v && v.size : product.package_size) || "").replace(/\s*\n\s*/g, " ");
       size.textContent = sizeText ? `${ZT.t("包裝尺寸")}${ZT.en ? ": " : "："}${sizeText}` : "";
       size.hidden = !sizeText;
       // 規格有自己的圖片（例如圓罐）：第一張大圖換成那張，並切回第一張；沒有就用商品主圖

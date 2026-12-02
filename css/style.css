@@ -882,3 +882,29 @@ h1, h2, h3, h4, h5, h6,
     #session-2 .session-text.session-text--right { margin: 0 6vw; text-align: left; align-self: stretch; }
     #session-2 .text-links { justify-content: flex-start; }
 }
+
+/* ---------- 首頁配樂開關（js/home-music.js） ---------- */
+.home-music {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  z-index: 40;
+  width: 42px;
+  height: 42px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--muted);
+  background: rgba(255, 255, 255, 0.82);
+  border: 1px solid rgba(42, 38, 32, 0.14);
+  border-radius: 50%;
+  box-shadow: 0 4px 14px rgba(42, 38, 32, 0.08);
+  backdrop-filter: blur(6px);
+  cursor: pointer;
+  transition: color 0.2s, border-color 0.2s;
+}
+.home-music:hover, .home-music:focus-visible { color: var(--ink); border-color: rgba(42, 38, 32, 0.35); }
+.home-music__waves { display: none; }
+.home-music.is-on .home-music__waves { display: inline; }
+.home-music.is-on .home-music__mute { display: none; }
+@media (max-width: 600px) { .home-music { right: 14px; bottom: 14px; width: 38px; height: 38px; } }

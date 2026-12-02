@@ -56,6 +56,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const card = el("a", "p-card");
     card.href = ZT.page(`product.html?slug=${encodeURIComponent(p.slug)}`);
     card.dataset.slug = p.slug;
+    card.dataset.tea = p.slug.replace(/-teabag$/, ""); // 暈染底色依茶款（茶包頁跟茶葉頁同色）
     if (variant) card.dataset.sku = variant.sku;
 
     if (p.flavor) card.append(el("span", `p-card__tag p-card__tag--${p.flavor}`, p.flavor_label));
@@ -84,7 +85,7 @@ document.addEventListener("DOMContentLoaded", () => {
     // 多個規格時顯示最低價「起」
     const allPending = p.variants.length > 0 && p.variants.every((v) => v.pending); // 規格還沒確定（例如鮮翠圓罐）
     const price = allPending ? ZT.t("價格未確定") : p.min_price == null ? "" : cart.formatPrice(p.min_price);
-    const priceText = price && p.variants.length > 1 ? ZT.fromPrice(price) : price;
+    const priceText = price && !allPending && p.variants.length > 1 ? ZT.fromPrice(price) : price;
     body.append(el("p", "p-card__price", priceText));
 
     const actions = el("div", "p-card__actions");

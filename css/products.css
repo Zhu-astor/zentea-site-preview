@@ -359,13 +359,12 @@ html, body.products-page {
   .p-card__media img,
   .p-card__media::before { translate: 0 8px; }
 }
-.p-card[data-slug="honey-black"] .p-card__media::before { background-image: url("../assets/img/blobs/blob-honey-black-4.webp"); }
-.p-card[data-slug="gaba"] .p-card__media::before { background-image: url("../assets/img/blobs/blob-gaba-4.webp"); }
-.p-card[data-slug="fresh-oolong"] .p-card__media::before { background-image: url("../assets/img/blobs/blob-fresh-oolong-4.webp"); }
-.p-card[data-slug="yushan-oolong"] .p-card__media::before { background-image: url("../assets/img/blobs/blob-yushan-oolong-4.webp"); }
-.p-card[data-slug="charcoal-oolong"] .p-card__media::before { background-image: url("../assets/img/blobs/blob-charcoal-oolong-4.webp"); }
-.p-card[data-slug="ruby-black"] .p-card__media::before { background-image: url("../assets/img/blobs/blob-ruby-black-4.webp"); }
-.p-card[data-slug="fresh-oolong-can"] .p-card__media::before { background-image: url("../assets/img/blobs/blob-fresh-oolong-4.webp"); }
+.p-card[data-tea="honey-black"] .p-card__media::before { background-image: url("../assets/img/blobs/blob-honey-black-4.webp"); }
+.p-card[data-tea="gaba"] .p-card__media::before { background-image: url("../assets/img/blobs/blob-gaba-4.webp"); }
+.p-card[data-tea="fresh-oolong"] .p-card__media::before { background-image: url("../assets/img/blobs/blob-fresh-oolong-4.webp"); }
+.p-card[data-tea="yushan-oolong"] .p-card__media::before { background-image: url("../assets/img/blobs/blob-yushan-oolong-4.webp"); }
+.p-card[data-tea="charcoal-oolong"] .p-card__media::before { background-image: url("../assets/img/blobs/blob-charcoal-oolong-4.webp"); }
+.p-card[data-tea="ruby-black"] .p-card__media::before { background-image: url("../assets/img/blobs/blob-ruby-black-4.webp"); }
 
 /* 還沒有商品照的茶（例如紅玉）：用茶名的一個字代替，位置和商品照一樣壓在暈染上面 */
 .p-card__glyph {

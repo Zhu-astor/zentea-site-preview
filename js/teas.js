@@ -15,7 +15,7 @@ window.ZENTEA_TEAS = {
     short: "鮮翠烏龍",
     glyph: "鮮",
     shop: "fresh-oolong",
-    img: "assets/img/product-fresh-oolong.png",
+    img: "assets/img/product-fresh-oolong-can.png", // 12/02 牛皮紙方盒拿掉，改用綠色圓罐
     tags: ["清香", "清甜", "甘醇"],
     brew: { hot: "熱泡：95°C 熱水，3 克配 150 毫升，第一泡約 50 秒。", cold: "冷泡：10 克配 1 公升冷水，冷藏 6–8 小時。" },
     mood: "清爽・甘醇",
